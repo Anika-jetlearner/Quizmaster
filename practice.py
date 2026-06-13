@@ -1,6 +1,7 @@
 import pgzrun
 import os
 import time
+import random
 
 os.environ["SDL_VIDEO_CENTERED"]="1"
 
@@ -9,7 +10,7 @@ HEIGHT=650
 rectangleRed= Rect(20,20,800,50)
 Time=10
 questions=[]
-questionfile=r"C:\Users\Anika\OneDrive\Desktop\Python gamedeveloper course\Quizmaster\questions.txt"
+questionfile=r"C:\Users\Anika\OneDrive\Desktop\Python gamedeveloper course\Quizmaster\questions1.txt"
 def draw():
     screen.fill("black")
     #rectangleRed= Rect(20,20,800,50)
@@ -31,12 +32,16 @@ def draw():
     screen.draw.textbox("Welcome to quizmaster!", rectangleRed, color="white")
     screen.draw.textbox("Skip", rectangleSkip, color="white", angle=90, shadow=(0.7,0.7), scolor="dim grey")
     screen.draw.textbox(str(Time), rectangleTime, color="white")
+    screen.draw.textbox(delquestions[0], rectangleQuest, color="white" )
 
 def read():
     global questions
-    file=open(questionfile,"r")
+    file=open(questionfile,"r") 
+        
+       
     for f in file:
         questions.append(f)
+        print(f)
     file.close()
     print(questions)
 
@@ -45,6 +50,14 @@ def update():
     rectangleRed.x= rectangleRed.x-2
     if rectangleRed.right<0:
         rectangleRed.x=850
+
+def read_questions():
+    random.shuffle(questions)
+    return questions.pop(0).split(",")
+   
+
+  
+
 
 def time_up():
     global Time
@@ -55,4 +68,8 @@ def time_up():
 clock.schedule_interval(time_up, 1)
 #
 read()
+delquestions=read_questions()
+print(delquestions)
 pgzrun.go()
+
+#display answers and update is spellchecker and spellchecker questions and quiz master answers
