@@ -1,6 +1,7 @@
 import pgzrun
 import os
 import time
+import random
 
 WIDTH=850
 HEIGHT=650
@@ -30,6 +31,7 @@ def draw():
     screen.draw.textbox("Welcome to Spellchecker!", rectangleBlue, color="white")
     screen.draw.textbox("Skip", rectangleSkip, color="white", angle=90)
     screen.draw.textbox(str(Time), rectangleTime, color="white")
+    screen.draw.textbox(delquestions[0], rectangleQuest, color="white" )
 
 
 def read():
@@ -46,14 +48,22 @@ def update():
     if rectangleBlue.right<0:
         rectangleBlue.x=850
 
+def read_questions():
+    random.shuffle(questions)
+    return questions.pop(0).split(",")
+
 def time_up():
     global Time
     Time-=1
     if Time<1:
         Time=0
 
-read()
+
 
 clock.schedule_interval(time_up, 1)
+read()
+delquestions=read_questions()
+print(delquestions)
+
 
 pgzrun.go()
