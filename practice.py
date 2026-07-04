@@ -90,15 +90,17 @@ def skip():
 def wrong_answer():
     global Time
     global delquestions
-    Gameover="Game Over! Your score is"
+    Gameover=f"Game Over! Your score is {score}"
     delquestions=[Gameover, "-", "-", "-", "-", 7]
     Time=0
 
 def correct_answer():
+    global score
     global Time
     global delquestions
     if len(questions)>0:
         delquestions=read_questions()
+        score+=1
         Time=10
 
     else:
